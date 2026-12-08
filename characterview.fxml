@@ -1,0 +1,219 @@
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.CharacterController"
+            prefWidth="1100.0"
+            prefHeight="700.0"
+            style="-fx-background-color: #f1f5f9;">
+
+    <!-- HEADER -->
+    <top>
+        <VBox spacing="6"
+              style="-fx-background-color: #1e293b;">
+
+            <padding>
+                <Insets top="25" right="30" bottom="25" left="30"/>
+            </padding>
+
+            <Label text="CHARACTER MANAGER"
+                   style="-fx-font-size: 26px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: white;"/>
+
+            <Label text="Manage your character collection"
+                   style="-fx-font-size: 13px;
+                          -fx-text-fill: #cbd5e1;"/>
+        </VBox>
+    </top>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox spacing="18">
+
+            <padding>
+                <Insets top="25" right="30" bottom="25" left="30"/>
+            </padding>
+
+            <!-- SEARCH -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+
+                <TextField fx:id="searchField"
+                           promptText="Search character..."
+                           prefHeight="38"
+                           HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="searchButton"
+                        text="Search"
+                        onAction="#handleSearch"
+                        prefWidth="100"
+                        prefHeight="38"
+                        style="-fx-background-color: #2563eb;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button fx:id="refreshButton"
+                        text="Reset Search"
+                        onAction="#handleRefresh"
+                        prefHeight="38"/>
+
+            </HBox>
+
+            <!-- CHARACTER TABLE -->
+            <VBox spacing="10">
+
+                <Label text="Character List"
+                       style="-fx-font-size: 19px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #1e293b;"/>
+
+                <TableView fx:id="characterTable"
+                           prefHeight="280"
+                           VBox.vgrow="ALWAYS">
+
+                    <columns>
+
+                        <TableColumn fx:id="idColumn"
+                                     text="ID"
+                                     prefWidth="80"/>
+
+                        <TableColumn fx:id="nameColumn"
+                                     text="Character Name"
+                                     prefWidth="200"/>
+
+                        <TableColumn fx:id="roleColumn"
+                                     text="Role"
+                                     prefWidth="150"/>
+
+                        <TableColumn fx:id="descriptionColumn"
+                                     text="Description"
+                                     prefWidth="550"/>
+
+                    </columns>
+                </TableView>
+
+            </VBox>
+
+            <!-- CHARACTER FORM -->
+            <VBox spacing="12">
+
+                <Label text="Character Information"
+                       style="-fx-font-size: 19px;
+                              -fx-font-weight: bold;
+                              -fx-text-fill: #1e293b;"/>
+
+                <GridPane hgap="15" vgap="12">
+
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="130"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Character ID"
+                           GridPane.rowIndex="0"
+                           GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="idField"
+                               promptText="Enter character ID"
+                               GridPane.rowIndex="0"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="Character Name"
+                           GridPane.rowIndex="1"
+                           GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="nameField"
+                               promptText="Enter character name"
+                               GridPane.rowIndex="1"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="Character Role"
+                           GridPane.rowIndex="2"
+                           GridPane.columnIndex="0"/>
+
+                    <TextField fx:id="roleField"
+                               promptText="Enter character role"
+                               GridPane.rowIndex="2"
+                               GridPane.columnIndex="1"/>
+
+                    <Label text="Description"
+                           GridPane.rowIndex="3"
+                           GridPane.columnIndex="0"/>
+
+                    <TextArea fx:id="descriptionField"
+                              promptText="Enter character description"
+                              prefRowCount="3"
+                              wrapText="true"
+                              GridPane.rowIndex="3"
+                              GridPane.columnIndex="1"/>
+
+                </GridPane>
+            </VBox>
+
+            <!-- BUTTONS -->
+            <HBox spacing="12" alignment="CENTER_RIGHT">
+
+                <Button fx:id="addButton"
+                        text="Add Character"
+                        onAction="#handleAdd"
+                        prefHeight="38"
+                        style="-fx-background-color: #16a34a;
+                               -fx-text-fill: white;
+                               -fx-font-weight: bold;"/>
+
+                <Button fx:id="updateButton"
+                        text="Update"
+                        onAction="#handleUpdate"
+                        prefWidth="100"
+                        prefHeight="38"
+                        style="-fx-background-color: #2563eb;
+                               -fx-text-fill: white;"/>
+
+                <Button fx:id="deleteButton"
+                        text="Delete"
+                        onAction="#handleDelete"
+                        prefWidth="100"
+                        prefHeight="38"
+                        style="-fx-background-color: #dc2626;
+                               -fx-text-fill: white;"/>
+
+                <Button fx:id="clearButton"
+                        text="Clear"
+                        onAction="#handleClear"
+                        prefWidth="100"
+                        prefHeight="38"/>
+
+            </HBox>
+
+        </VBox>
+    </center>
+
+    <!-- FOOTER -->
+    <bottom>
+        <HBox alignment="CENTER_LEFT"
+              style="-fx-background-color: #e2e8f0;">
+
+            <padding>
+                <Insets top="12" right="30" bottom="12" left="30"/>
+            </padding>
+
+            <Label text="Character Manager FX | Kelompok 15"
+                   style="-fx-text-fill: #475569;
+                          -fx-font-size: 12px;"/>
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
